@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Irene Zhang</title>
+<meta name="claude:search" content="Personal portfolio website of Irene Zhang, a Systems Design Engineering student at the University of Waterloo. It covers projects, experience, skills, education and contact links. The opening is a playable isometric scene on a bright yellow ground, where a small robot plans a route around speakers, server racks and books.">
+<meta name="description" content="Irene Zhang, Systems Design Engineering student at the University of Waterloo. Cloud infrastructure, robotics and full-stack projects.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --sun:#ffc928;--plum:#2a1240;--pink:#ff5d8f;
+  --bg:light-dark(#ffffff,#1b0b2b);--ink:light-dark(#2a1240,#f8f0ff);
+  --soft:light-dark(#66547a,#c3b1d6);--line:light-dark(#dcd3e6,#47305f);
+  --mark:light-dark(#c81e5b,#ff8fb1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+p,ul,ol,dl,dd{margin:0;padding:0}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+
+/* opening */
+.top{background:var(--sun);color:var(--plum);overflow:clip}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:12px}
+nav b{font:700 20px Gabarito,sans-serif}
+nav div{display:flex;gap:clamp(16px,3vw,30px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:12px 28px;align-items:center;padding-block:8px 36px}
+h1{font-size:clamp(46px,6.4vw,84px);font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:clamp(17px,1.6vw,20px);margin-top:18px;max-width:34ch}
+.play{position:relative}
+canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin-top:4px}
+.ctl span{font-size:15px;font-weight:500}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--plum);background:none;color:var(--plum);cursor:pointer}
+button:hover{background:var(--plum);color:var(--sun)}
+
+/* projects */
+section h2{font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:-.015em}
+.projects{padding-block:clamp(48px,7vw,92px)}
+article h3{font-size:clamp(26px,3vw,36px);font-weight:700}
+.meta{color:var(--soft);margin-top:8px}
+article ul{list-style:none;display:grid;gap:12px;margin-top:18px}
+.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 48px;margin-top:32px;padding-block:28px 44px;border-top:3px solid var(--ink)}
+.lead ul{margin-top:4px;font-size:18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 48px}
+.pair article{border-top:3px solid var(--ink);padding-top:28px;display:flex;flex-direction:column}
+.pair p.txt{margin-top:18px}
+.flow{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:24px}
+.flow li{background:var(--sun);color:var(--plum);font-weight:600;font-size:15px;padding:9px 20px 9px 26px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+.flow li:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);padding-left:16px}
+.flow.sq li,.flow.sq li:first-child{clip-path:none;padding:9px 16px}
+
+/* experience */
+.work{background:var(--plum);color:#fbf5ff;padding-block:clamp(48px,7vw,92px)}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 48px;padding-block:36px;border-top:1px solid #5d4377}
+.job:first-of-type{margin-top:32px}
+.work .meta{color:#cdb9e0}
+.nums{display:flex;flex-wrap:wrap;gap:16px clamp(24px,4vw,44px);margin-bottom:22px}
+.big{font-size:clamp(48px,6vw,76px);font-weight:800;color:var(--sun);display:block}
+.job ul{margin:0;align-content:start;max-width:66ch}
+.job:last-child{padding-bottom:0}
+
+/* skills + education */
+.know{padding-block:clamp(48px,7vw,92px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 64px}
+.know dl{margin-top:26px}
+.know dl div{padding-block:16px;border-top:1px solid var(--line)}
+.know dt{color:var(--soft);font-size:15px}
+.know dd{font:500 clamp(20px,2vw,24px)/1.35 Gabarito,sans-serif;margin-top:2px}
+.know dd+dd{font:400 16px/1.5 Figtree,sans-serif;color:var(--soft)}
+
+footer{background:var(--pink);color:var(--plum);padding-block:clamp(44px,6vw,80px)}
+footer h2{font-size:clamp(34px,4.4vw,52px);font-weight:800}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:20px}
+.mail a{font:700 clamp(22px,3.4vw,38px)/1.2 Gabarito,sans-serif;overflow-wrap:anywhere}
+footer button:hover{color:#fff}
+.links{display:flex;gap:28px;margin-top:20px;font-weight:600}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:860px){
+  .hero,.lead,.job,.know{grid-template-columns:minmax(0,1fr)}
+  .hero p{max-width:52ch;margin-top:12px}
+}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}nav b{display:none}nav div{width:100%;justify-content:space-between}.play{margin-inline:-10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <nav aria-label="Main"><b>Irene Zhang</b><div><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+    <div class="hero">
+      <div>
+        <h1>Irene Zhang</h1>
+        <p>I study Systems Design Engineering at the University of Waterloo. I work on the shared GPU cluster at WATcloud and build robotics and web projects.</p>
+        <p>Before that I managed a learning centre and ran school concerts.</p>
+      </div>
+      <div class="play">
+        <canvas id="scene" role="img" aria-label="A small robot finds its way across a stage, steering around speakers, server racks and stacks of books."></canvas>
+        <div class="ctl"><span>Tap a tile to send the robot there.</span><button id="shuffle" type="button">Move the obstacles</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="projects in" id="projects">
+  <h2>Projects</h2>
+  <article class="lead">
+    <div>
+      <h3>WATcloud</h3>
+      <p class="meta">Cloud Infrastructure Engineer<br>September 2026 to present, Waterloo</p>
+      <p class="meta">Go, Terraform, Kubernetes, SLURM, Git, SSH</p>
+    </div>
+    <ul>
+      <li>I’m a core contributor to WATcloud, the shared GPU compute cluster that runs machine learning and robotics workloads.</li>
+      <li>I improved the cluster’s command-line tool for launching jobs, written in Go, through peer-reviewed pull requests.</li>
+      <li>I audited the Terraform behind the Kubernetes deployment of the job-accounting database, then made cleanups that simplify the config and make deploys more reliable.</li>
+    </ul>
+  </article>
+  <div class="pair">
+    <article>
+      <h3>Autonomous robot navigation</h3>
+      <p class="meta">September 2026<br>C++, ROS2, Docker</p>
+      <p class="txt">A four-node pipeline that lets a simulated robot navigate around obstacles in real time, containerized with Docker. The scene at the top of this page is a small browser sketch of the same idea.</p>
+      <ol class="flow" aria-label="The four nodes, in order"><li>Perception</li><li>Mapping</li><li>A* planning</li><li>Pure Pursuit control</li></ol>
+    </article>
+    <article>
+      <h3>Bill Splitter</h3>
+      <p class="meta">July 2026<br>Python, Flask, SQLAlchemy, SQLite, React</p>
+      <p class="txt">A full-stack web app that splits shared bills among any number of people and saves each person’s balance. Behind it is a Flask REST API with input validation, which stores four kinds of record.</p>
+      <ul class="flow sq" aria-label="What the API stores"><li>People</li><li>Bills</li><li>Items</li><li>Payments</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="work" id="experience">
+  <div class="in">
+    <h2>Experience</h2>
+    <article class="job">
+      <div><h3>Kumon Canada</h3><p class="meta">Senior Centre Manager<br>February 2023 to September 2026<br>Richmond Hill</p></div>
+      <div>
+        <div class="nums"><p><span class="big">300+</span>students every week</p><p><span class="big">30</span>instructional assistants</p></div>
+        <ul>
+          <li>Redesigned student check-in and the flow of the centre, which cut waiting time and made operations more efficient.</li>
+          <li>Coordinated day-to-day operations at a fast-paced learning centre.</li>
+          <li>Trained, supervised and mentored the team, including onboarding and performance reviews.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job">
+      <div><h3>Bayview Music Council</h3><p class="meta">President, Head of Performance and Events<br>September 2022 to June 2026<br>Richmond Hill</p></div>
+      <div>
+        <div class="nums"><p><span class="big">100+</span>performers in a concert</p><p><span class="big">20</span>people on the events team</p></div>
+        <ul>
+          <li>Led audio engineering and stage tech: live mixing, stage monitoring, and care of the microphones and sound boards.</li>
+          <li>Delegated work across stage management, tech crew, lighting and performance timing.</li>
+          <li>Directed concert logistics, from stage setups to show timelines and transitions.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job">
+      <div><h3>Mackenzie Health Hospital</h3><p class="meta">Hospital Volunteer<br>July to August 2024<br>Richmond Hill</p></div>
+      <ul>
+        <li>Moved patients safely between departments and delivered materials and supplies, helping keep care teams on schedule.</li>
+        <li>Worked alongside nurses, porters and hospital staff to respond to requests quickly and reliably.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<div class="know in">
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <div><dt>Languages</dt><dd>Python, C++, Go, Java, JavaScript, SQL</dd></div>
+      <div><dt>Frameworks and libraries</dt><dd>Flask, FastAPI, React, SQLAlchemy, ROS2</dd></div>
+      <div><dt>Cloud and DevOps</dt><dd>Docker, Kubernetes, Terraform, SLURM, Linux, Git</dd></div>
+      <div><dt>Tools</dt><dd>SSH, GitHub</dd></div>
+    </dl>
+  </section>
+  <section id="education">
+    <h2>Education</h2>
+    <dl>
+      <div><dt>2026 to 2031</dt><dd>University of Waterloo</dd><dd>Candidate for Bachelor of Applied Science (BASc), Systems Design Engineering, Honours</dd></div>
+      <div><dt>2022 to 2026</dt><dd>Bayview Secondary School</dd><dd>Ontario Scholar’s Award</dd></div>
+    </dl>
+  </section>
+</div>
+</main>
+
+<footer id="contact">
+  <div class="in">
+    <h2>Get in touch</h2>
+    <div class="mail"><a href="mailto:i48zhang@uwaterloo.ca">i48zhang@uwaterloo.ca</a><button id="copy" type="button" aria-live="polite">Copy email</button></div>
+    <div class="links"><a href="https://github.com/Ixe9230">GitHub</a><a href="https://www.linkedin.com/in/irene-zhang-686052410">LinkedIn</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const N=9, cv=document.getElementById('scene'), c=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+// obstacles: x, y, kind (s speaker, r server rack, b books)
+const layouts=[
+  ['1,1,s','2,1,s','4,0,r','5,0,r','7,2,b','3,3,r','3,4,r','6,4,s','6,5,s','1,6,b','4,7,b','8,6,r'],
+  ['0,3,r','1,3,r','2,3,r','4,1,s','5,4,s','5,5,b','7,1,b','7,3,r','2,6,s','3,6,s','7,7,b','4,8,r'],
+  ['2,0,b','2,2,s','3,2,s','6,1,r','6,2,r','6,3,r','0,5,b','3,5,b','4,5,r','7,6,s','1,7,s','5,8,b']
+];
+const tall={s:1.25,r:1.6,b:.62};
+let lay=0, blocks=new Map(), pos={x:0,y:8,a:0}, goal=[8,0], path=[], seg=0, W=0,H=0,t=0,ox=0,oy=0, wait=0, last=0, seen=true;
+const key=(x,y)=>x+','+y, free=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&!blocks.has(key(x,y));
+const load=i=>{blocks=new Map(layouts[i].map(s=>{const [x,y,k]=s.split(',');return [key(x,y),k]}))};
+
+// A* on a four-way grid
+function plan(s,g){
+  const open=[{x:s[0],y:s[1],g:0,f:0}], best=new Map([[key(...s),0]]), from=new Map();
+  while(open.length){
+    open.sort((a,b)=>b.f-a.f); const n=open.pop();
+    if(n.x===g[0]&&n.y===g[1]){const p=[[n.x,n.y]];let k=key(n.x,n.y);while(from.has(k)){const q=from.get(k);p.unshift(q);k=key(...q)}return p}
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const x=n.x+dx,y=n.y+dy,k=key(x,y),d=n.g+1;
+      if(!free(x,y)||d>=(best.get(k)??1e9))continue;
+      best.set(k,d);from.set(k,[n.x,n.y]);
+      open.push({x,y,g:d,f:d+Math.abs(x-g[0])+Math.abs(y-g[1])});
+    }
+  }
+  return null;
+}
+function go(g){
+  const p=plan([Math.round(pos.x),Math.round(pos.y)],g);
+  if(!p)return false;
+  goal=g;path=p;seg=0;wait=0;
+  if(still.matches&&p.length>1){const q=p[p.length-2];pos={x:q[0],y:q[1],a:Math.atan2(g[1]-q[1],g[0]-q[0])};path=p}
+  draw();return true;
+}
+function roam(){
+  for(let i=0;i<60;i++){const g=[Math.random()*N|0,Math.random()*N|0];
+    if(free(...g)&&Math.abs(g[0]-pos.x)+Math.abs(g[1]-pos.y)>6&&go(g))return}
+}
+// follow a point slightly ahead on the route
+function step(dt){
+  if(!path.length)return;
+  const end=path[path.length-1];
+  while(seg<path.length-1&&Math.hypot(path[seg][0]-pos.x,path[seg][1]-pos.y)<.6)seg++;
+  const q=path[seg],dx=q[0]-pos.x,dy=q[1]-pos.y,d=Math.hypot(dx,dy);
+  if(seg===path.length-1&&d<.05){wait+=dt;if(wait>1.6)roam();return}
+  const da=Math.atan2(Math.sin(Math.atan2(dy,dx)-pos.a),Math.cos(Math.atan2(dy,dx)-pos.a));
+  pos.a+=da*Math.min(1,dt*9);
+  const v=Math.min(d,1.9*dt);pos.x+=dx/d*v;pos.y+=dy/d*v;
+}
+
+const P=(x,y,z=0)=>[ox+(x-y)*t/2, oy+(x+y)*t/4-z*t*.55];
+function poly(pts,fill){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=fill;c.fill()}
+// draw inside a wall, in 0..1 coordinates (u along the wall, v downward)
+function wall(a,b,h,fn){c.save();const up=h*t*.55;c.transform(b[0]-a[0],b[1]-a[1],0,up,a[0],a[1]-up);fn();c.restore()}
+function box(x0,y0,x1,y1,z0,z1,top,left,right){
+  poly([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)],left);
+  poly([P(x1,y1,z0),P(x1,y0,z0),P(x1,y0,z1),P(x1,y1,z1)],right);
+  poly([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)],top);
+}
+const disc=(u,v,ru,rv,f)=>{c.beginPath();c.ellipse(u,v,ru,rv,0,0,7);c.fillStyle=f;c.fill()};
+function block(x,y,k){
+  const a=x-.4,b=x+.4,d=y-.4,e=y+.4,h=tall[k];
+  if(k==='s'){
+    box(a,d,b,e,0,h,'#ff9dbb','#ff5d8f','#d43a70');
+    wall(P(a,e),P(b,e),h,()=>{disc(.5,.24,.2,.13,'#7c1741');disc(.5,.24,.08,.05,'#ffc4d6');disc(.5,.66,.36,.24,'#7c1741');disc(.5,.66,.25,.165,'#a82658');disc(.5,.66,.1,.066,'#ffc4d6')});
+  }else if(k==='r'){
+    box(a,d,b,e,0,h,'#a9c2ff','#5d82f5','#3a56c4');
+    wall(P(a,e),P(b,e),h,()=>{for(let i=0;i<6;i++){const v=.07+i*.15;c.fillStyle='#1f2f86';c.fillRect(.1,v,.8,.1);
+      c.fillStyle=(i+x)%3?'#8ff0d0':'#ffc928';c.fillRect(.16,v+.03,.1,.04);c.fillStyle='#7f9bf5';c.fillRect(.4,v+.04,.42,.02)}});
+  }else{
+    [['#ffffff','#f3e9dc','#cfc0dd'],['#ffd968','#ffc928','#d99a10'],['#ff9dbb','#ff5d8f','#d43a70']].forEach((s,i)=>{
+      const o=[0,.07,-.03][i];box(a+o,d+o/2,b+o-.05,e+o/2,i*.2,i*.2+.18,...s)});
+  }
+}
+function robot(){
+  const {x,y,a}=pos,[sx,sy]=P(x,y),u=t*.27;
+  c.fillStyle='#17082699';c.beginPath();c.ellipse(sx+u*.35,sy+u*.12,u*1.15,u*.6,0,0,7);c.fill();
+  // body
+  c.fillStyle='#17082a';c.beginPath();c.ellipse(sx,sy-u*.1,u,u*.5,0,0,7);c.fill();
+  const top=sy-u*1.15;
+  c.fillStyle='#e4d8f0';c.beginPath();c.ellipse(sx,sy-u*.3,u*.95,u*.48,0,0,Math.PI);c.lineTo(sx-u*.95,top);c.ellipse(sx,top,u*.95,u*.95,0,Math.PI,2*Math.PI);c.closePath();c.fill();
+  c.save();c.clip();c.fillStyle='#b9a5cf';c.fillRect(sx+u*.42,top-u,u,u*3);c.fillStyle='#fff';c.beginPath();c.ellipse(sx-u*.38,top-u*.42,u*.34,u*.2,-.6,0,7);c.fill();
+  // visor turns with the heading
+  const vx=(Math.cos(a)-Math.sin(a))*.707, vy=(Math.cos(a)+Math.sin(a))*.707;
+  if(vy>-.45){c.fillStyle='#2a1240';c.beginPath();c.ellipse(sx+vx*u*.75,top+u*(.12+vy*.12),u*.62*Math.max(.45,1-Math.abs(vx)*.45),u*.34,0,0,7);c.fill();
+    for(const s of [-1,1]){c.fillStyle='#8ff0d0';c.beginPath();c.arc(sx+vx*u*.8+s*u*.22*Math.max(.5,1-Math.abs(vx)*.4),top+u*(.12+vy*.12),u*.11,0,7);c.fill()}}
+  c.restore();
+  c.strokeStyle='#2a1240';c.lineWidth=Math.max(1.5,u*.1);c.beginPath();c.moveTo(sx,top-u*.93);c.lineTo(sx,top-u*1.4);c.stroke();
+  c.fillStyle='#ff5d8f';c.beginPath();c.arc(sx,top-u*1.5,u*.17,0,7);c.fill();
+}
+function draw(){
+  if(!W)return;
+  c.clearRect(0,0,W,H);
+  const m=-.5,M=N-.5;
+  // stage shadow, slab, tiles
+  poly([P(m,m,-1.1),P(M+.7,m+.2,-1.1),P(M+.7,M+.5,-1.1),P(m+.2,M+.5,-1.1)],'#e8a800');
+  box(m,m,M,M,-.62,0,'#3d1d5c','#2a1240','#1c0a2e');
+  for(let x=0;x<N;x++)for(let y=0;y<N;y++)if((x+y)%2)poly([P(x-.5,y-.5),P(x+.5,y-.5),P(x+.5,y+.5),P(x-.5,y+.5)],'#482569');
+  // flat shadows
+  for(const [k,s] of blocks){const [x,y]=k.split(',').map(Number),l=tall[s]*.45;
+    poly([P(x-.4,y-.4),P(x+.4,y-.4),P(Math.min(M,x+.4+l),Math.max(m,y-.4-l*.2)),P(Math.min(M,x+.4+l),y+.4-l*.2),P(x+.4,y+.4)],'#1c0a2e88')}
+  // goal and route
+  if(path.length){
+    const g=P(...goal);
+    c.lineWidth=t*.05;c.strokeStyle='#ffc928';
+    for(const r of [.34,.2]){c.beginPath();c.ellipse(g[0],g[1],t*r,t*r/2,0,0,7);c.stroke()}
+    c.lineWidth=t*.09;c.lineCap=c.lineJoin='round';c.setLineDash([t*.02,t*.2]);
+    c.beginPath();const pts=still.matches?path:[[pos.x,pos.y],...path.slice(seg)];
+    pts.forEach((p,i)=>i?c.lineTo(...P(...p)):c.moveTo(...P(...p)));c.stroke();c.setLineDash([]);
+  }
+  const all=[...blocks].map(([k,s])=>{const [x,y]=k.split(',').map(Number);return {d:x+y,f:()=>block(x,y,s)}});
+  all.push({d:pos.x+pos.y,f:robot});
+  all.sort((p,q)=>p.d-q.d).forEach(o=>o.f());
+}
+function size(){
+  W=cv.clientWidth;if(!W)return;
+  t=W/(N+.6);H=t*(N/2+1.86);cv.style.height=H+'px';
+  const r=Math.min(2,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0);
+  ox=W/2;oy=t*1.15;draw();
+}
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect(),a=(e.clientX-r.left-ox)/(t/2),b=(e.clientY-r.top-oy)/(t/4);
+  const x=Math.round((a+b)/2),y=Math.round((b-a)/2);
+  if(free(x,y))go([x,y]);
+});
+document.getElementById('shuffle').addEventListener('click',()=>{
+  lay=(lay+1)%layouts.length;load(lay);
+  blocks.delete(key(Math.round(pos.x),Math.round(pos.y)));
+  if(!free(...goal)||!go(goal))roam();
+  draw();
+});
+document.getElementById('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText('i48zhang@uwaterloo.ca');b.textContent='Copied'}catch{b.textContent='Select the address to copy'}
+  setTimeout(()=>b.textContent='Copy email',2500);
+});
+load(0);
+const ro=new ResizeObserver(size);ro.observe(cv.parentElement);
+const io=new IntersectionObserver(s=>{seen=s[0].isIntersecting});io.observe(cv);
+size();go([8,0]);
+const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(seen&&!still.matches){step(dt);draw()}requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
